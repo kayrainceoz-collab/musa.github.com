@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Tabanlı Proje</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+.menu{
+    margin-top:30px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.sayfa{
+    display:none;
+    margin-top:20px;
+}
+
+.active{
+    display:block;
+}
+
+input{
+    padding:8px;
+    margin:8px;
+    width:220px;
+}
+
+canvas{
+    border:2px solid black;
+    background:white;
+}
+</style>
+</head>
+<body>
+
+<h1>Web Tabanlı Programlama Projesi</h1>
+
+<div class="menu">
+    <button onclick="goster('anasayfa')">Ana Sayfa</button>
+    <button onclick="goster('kayit')">Kayıt Ol</button>
+    <button onclick="goster('oyun')">Oyun</button>
+</div>
+
+<div id="anasayfa" class="sayfa active">
+    <h2>Hoş Geldiniz</h2>
+    <p>Bu projede kayıt formu ve basit bir oyun bulunmaktadır.</p>
+</div>
+
+<div id="kayit" class="sayfa">
+
+    <h2>Kayıt Formu</h2>
+
+    <form id="kayitForm">
+
+        <input type="text" id="isim" placeholder="İsim" required>
+        <br>
+
+        <input type="email" id="gmail" placeholder="Gmail" required>
+        <br>
+
+        <input type="password" id="sifre" placeholder="Şifre" required>
+        <br>
+
+        <button type="submit">Kayıt Ol</button>
+
+    </form>
+
+</div>
+
+<div id="oyun" class="sayfa">
+
+    <h2>Top Kareyi Vursun</h2>
+
+    <canvas id="canvas" width="600" height="300"></canvas>
+
+</div>
+
+<script>
+
+function goster(id){
+
+    let sayfalar=document.querySelectorAll(".sayfa");
+
+    sayfalar.forEach(function(s){
+        s.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+document.getElementById("kayitForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let isim=document.getElementById("isim").value;
+    let gmail=document.getElementById("gmail").value;
+    let sifre=document.getElementById("sifre").value;
+
+    if(isim=="" || gmail=="" || sifre==""){
+        alert("Tüm alanları doldurunuz!");
+    }
+    else{
+        alert("Kayıt başarılı!");
+    }
+});
+
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+
+let topX=50;
+let topY=150;
+
+let kareX=500;
+let kareY=125;
+
+let skor=0;
+
+function oyun(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="red";
+    ctx.beginPath();
+    ctx.arc(topX,topY,20,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="blue";
+    ctx.fillRect(kareX,kareY,50,50);
+
+    ctx.fillStyle="black";
+    ctx.font="20px Arial";
+    ctx.fillText("Skor: "+skor,20,30);
+
+    topX+=2;
+
+    if(topX+20>=kareX){
+
+        skor++;
+
+        topX=50;
+
+        kareY=Math.random()*220+20;
+    }
+
+    requestAnimationFrame(oyun);
+}
+
+oyun();
+
+</script>
